@@ -1,0 +1,93 @@
+{
+    "backend": {
+        "syntax_check": true,
+        "naming_conventions": true,
+        "code_structure": true,
+        "dependency_check": true,
+        "error_handling": true,
+        "security_checks": true,
+        "performance_checks": false
+    },
+    "frontend": {
+        "syntax_check": true,
+        "component_structure": true,
+        "vue_best_practices": true,
+        "dependency_check": true,
+        "accessibility_checks": false,
+        "performance_checks": false,
+        "responsive_design": true
+    },
+    "integration": {
+        "api_compatibility": true,
+        "data_flow": true,
+        "error_handling": true,
+        "security_integration": true,
+        "performance_integration": false
+    },
+    "quality_thresholds": {
+        "minimum_score": 70,
+        "warning_threshold": 80,
+        "excellent_threshold": 90
+    },
+    "csharp_rules": {
+        "naming_conventions": {
+            "classes": "PascalCase",
+            "methods": "PascalCase",
+            "properties": "PascalCase",
+            "fields": "camelCase",
+            "private_fields": "_camelCase"
+        },
+        "required_patterns": [
+            "public class",
+            "public interface",
+            "using System"
+        ],
+        "forbidden_patterns": [
+            "Console.WriteLine",
+            "Debug.WriteLine"
+        ]
+    },
+    "javascript_rules": {
+        "naming_conventions": {
+            "functions": "camelCase",
+            "variables": "camelCase",
+            "constants": "UPPER_SNAKE_CASE",
+            "components": "PascalCase"
+        },
+        "required_patterns": [
+            "export default",
+            "import.*from",
+            "const.*="
+        ],
+        "forbidden_patterns": [
+            "console.log",
+            "alert(",
+            "eval("
+        ]
+    },
+    "vue_rules": {
+        "required_sections": [
+            "<template>",
+            "<script>",
+            "<style>"
+        ],
+        "component_structure": {
+            "props_validation": true,
+            "emits_declaration": true,
+            "lifecycle_hooks": false
+        }
+    },
+    "api_rules": {
+        "required_endpoints": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE"
+        ],
+        "response_format": {
+            "success": "200, 201",
+            "error": "400, 404, 500"
+        },
+        "content_type": "application/json"
+    }
+}

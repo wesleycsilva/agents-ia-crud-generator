@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # Banco de dados PostgreSQL
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: crud_generator
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Aplicação principal
+  crud-generator:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: crud_generator
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    volumes:
+      - ./generated_backend:/app/generated_backend
+      - ./generated_frontend:/app/generated_frontend
+    command: [ "python", "main.py", "--interactive" ]
+
+volumes:
+  postgres_data:

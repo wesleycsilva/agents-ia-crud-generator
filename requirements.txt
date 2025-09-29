@@ -1,0 +1,26 @@
+# Dependências do sistema de geração de CRUD com agentes de IA
+
+# Banco de dados
+asyncpg==0.29.0
+psycopg2-binary==2.9.7
+
+# Framework web (para API futura)
+fastapi==0.104.1
+uvicorn==0.24.0
+
+# Processamento de dados
+pydantic==2.5.0
+python-multipart==0.0.6
+
+# Logging e configuração
+python-dotenv==1.0.0
+
+# Utilitários
+pathlib2==2.3.7
+typing-extensions==4.8.0
+
+# Desenvolvimento
+pytest==7.4.3
+pytest-asyncio==0.21.1
+black==23.11.0
+flake8==6.1.0
